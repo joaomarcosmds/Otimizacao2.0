@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Otimização Gamer PRO</title>
+  <style>
+    :root{--red:#ff2b2b;--dark:#080808;--card:#111}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Arial,system-ui,Segoe UI, sans-serif;background:var(--dark);color:#fff}
+    header{padding:28px 16px;text-align:center;border-bottom:3px solid var(--red);background:linear-gradient(180deg,#0b0b0b, #070707)}
+    h1{color:var(--red);font-size:30px;margin:0;text-shadow:0 0 10px rgba(255,0,0,0.12)}
+    .container{max-width:980px;margin:28px auto;padding:20px}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px}
+    .card{background:var(--card);border:2px solid rgba(255,0,0,0.12);padding:18px;border-radius:12px;box-shadow:0 6px 30px rgba(255,0,0,0.03)}
+    .card h2{color:var(--red);margin-top:0}
+    .game-img{width:100%;border-radius:10px;box-shadow:0 8px 30px rgba(255,0,0,0.05)}
+    .countdown{font-weight:700;color:#ff6b6b;text-align:center;margin:12px 0}
+
+    /* Botão comprar estiloso */
+    .buy-row{display:flex;gap:12px;align-items:center}
+    .buy-btn{flex:1;padding:14px 18px;background:var(--red);color:#fff;border:none;border-radius:10px;font-size:18px;cursor:pointer;box-shadow:0 8px 30px rgba(255,0,0,0.12);transition:transform .15s}
+    .buy-btn:hover{transform:translateY(-3px)}
+
+    /* Dica WhatsApp verde com seta apontando pra cima */
+    .whatsapp-hint{background:rgba(37,211,102,0.08);color:#00ff6a;padding:12px;border-radius:10px;border:1px solid rgba(37,211,102,0.14);text-align:center;font-weight:600;cursor:pointer;margin-bottom:6px}
+    .whatsapp-hint .arrow{display:inline-block;margin-left:8px;font-size:20px}
+
+    .reviews{margin-top:22px}
+    .review{background:#0d0d0d;padding:12px;border-radius:8px;border-left:4px solid var(--red);margin-bottom:10px}
+
+    footer{text-align:center;padding:18px;margin-top:24px;color:#999;border-top:2px solid rgba(255,0,0,0.06)}
+
+    /* responsivo */
+    @media(min-width:850px){.hero{grid-template-columns:560px 1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>OTIMIZAÇÃO GAMER PRO</h1>
+    <div style="color:#bbb;margin-top:6px">Deixe seu PC pronto para dominar nos jogos</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="card">
+          <h2>🔥 Aumente seu FPS e jogue sem travamentos</h2>
+          <p style="line-height:1.5;color:#ddd">Script de otimização focado em jogos: CPU e GPU no máximo, redução de latência, serviços desnecessários pausados, e ajustes que melhoram a estabilidade da mira por reduzir micro-stutters. Ideal para Free Fire, Valorant, Fortnite, GTA V e mais.</p>
+
+          <div class="countdown" id="timer">Oferta expira em: 10:00</div>
+
+          <!-- DICA VERDE: indica que o botão acima é para falar no WhatsApp -->
+          <div class="whatsapp-hint" id="hint" onclick="openWhatsApp()">📲 Fale comigo no WhatsApp <span class="arrow">↑</span></div>
+
+          <!-- BOTÃO PRINCIPAL: abre WhatsApp. NÃO mostra nenhum código na página. -->
+          <div class="buy-row">
+            <button class="buy-btn" id="buyBtn" onclick="openWhatsApp()">💰 Comprar Agora – R$ 5,00</button>
+          </div>
+
+          <small style="display:block;margin-top:10px;color:#aaa">Após confirmar o pagamento por WhatsApp eu envio o script e instruções passo a passo.</small>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h2 style="margin-bottom:8px">O que você ganha</h2>
+          <ul style="color:#ddd;line-height:1.6;margin:0;padding-left:18px">
+            <li>CPU e GPU em alto desempenho</li>
+            <li>Menos stutter e input lag</li>
+            <li>Melhor estabilidade da mira por reduzir travamentos</li>
+            <li>Desempenho otimizado para emuladores e PCs fracos</li>
+            <li>Suporte via WhatsApp após compra</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2 style="margin-bottom:8px">📣 Comentários de clientes</h2>
+          <div class="reviews">
+            <div class="review">“Depois da otimização, meu Free Fire ficou muito mais leve. FPS subiu e dei mais capa.” – Carlos M.</div>
+            <div class="review">“Roda liso, recomendo. A mira parece mais estável.” – Luiz FF</div>
+            <div class="review">“Vale cada centavo. 5 reais e meu PC tá muito melhor.” – Pedro Gamer</div>
+            <div class="review">“Suporte rápido no WhatsApp e instruções fáceis.” – André</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 - Otimização Gamer PRO — Contato direto pelo WhatsApp
+  </footer>
+
+  <script>
+    // countdown 10 minutos (600s)
+    let tempo = 600;
+    const timer = document.getElementById('timer');
+    const interval = setInterval(()=>{
+      const m = Math.floor(tempo/60);
+      const s = tempo%60;
+      timer.textContent = `Oferta expira em: ${m}:${s<10? '0'+s : s}`;
+      if(tempo>0) tempo--; else clearInterval(interval);
+    },1000);
+
+    // Abre WhatsApp com mensagem pronta. NÃO existe código na página em lugar algum.
+    function openWhatsApp(){
+      const phone = '5574991919482';
+      const text = encodeURIComponent('Olá, quero comprar a Otimização Gamer PRO por R$5.');
+      window.open(`https://wa.me/${phone}?text=${text}`,'_blank');
+    }
+
+    // DICA: Força atualização visual rápida caso o usuário esteja vendo cache antigo
+    // (não altera conteúdo, só faz uma pequena animação)
+    document.getElementById('hint').style.visibility = 'visible';
+    
